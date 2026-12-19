@@ -1,0 +1,104 @@
+<textarea id="message"
+      placeholder="Describe how we can help you..."
+      required></textarea>
+
+      <button type="submit" class="btn">
+        Send Your Enquiry
+      </button>
+
+      <p id="formStatus"
+      aria-live="polite"></p>
+
+    </form>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>
+    ZACKTECK<strong>WEBCYBER</strong>
+  </h2>
+
+  <p>Professional IT & Cybersecurity Support</p>
+
+  <p>
+    Email: info.zacktech.web.cyber@gmail.com
+  </p>
+
+  <p>
+    WhatsApp: +1 512 955 0180
+  </p>
+
+  <p>
+    © <span id="year"></span>
+    ZACKTECKWEBCYBER. All Rights Reserved.
+  </p>
+
+  <p>Protecting Your Digital World.</p>
+
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/15129550180"
+target="_blank" rel="noopener">
+  WhatsApp Us
+</a>
+
+<script>
+
+function toggleMenu() {
+  document.getElementById("navigation")
+  .classList.toggle("active");
+}
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+const BUSINESS_EMAIL =
+"info.zacktech.web.cyber@gmail.com";
+
+document.getElementById("contactForm")
+.addEventListener("submit",function(e) {
+
+  e.preventDefault();
+
+  const name =
+  document.getElementById("name").value.trim();
+
+  const email =
+  document.getElementById("email").value.trim();
+
+  const service =
+  document.getElementById("service").value;
+
+  const message =
+  document.getElementById("message").value.trim();
+
+  const subject = encodeURIComponent(
+    "Website Enquiry - " + service
+  );
+
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nService: " + service +
+    "\nMessage: " + message
+  );
+
+  document.getElementById("formStatus").textContent =
+  "Opening your email application...";
+
+  window.location.href =
+  "mailto:" + BUSINESS_EMAIL +
+  "?subject=" + subject +
+  "&body=" + body;
+
+});
+
+</script>
+
+</body>
+</html>
